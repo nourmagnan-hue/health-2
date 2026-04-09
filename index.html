@@ -1,0 +1,610 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f7f7f5;color:#1a1a1a;font-size:13px;padding:16px}
+h1{font-size:18px;font-weight:700;margin-bottom:3px}
+.sub{font-size:11px;color:#999;margin-bottom:16px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #eee}
+.nbtn{padding:7px 18px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #ddd;background:#fff;color:#666;font-weight:500}
+.nbtn.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.pg{display:none}.pg.on{display:block}
+.tbtn{padding:5px 14px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid #ddd;background:#f5f5f5;color:#666}
+.tbtn.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.tsec{display:none}.tsec.on{display:block}
+.togrow{display:flex;gap:8px;margin-bottom:14px}
+.tog{padding:5px 14px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #ddd;background:#f5f5f5;color:#666}
+.tog.on{background:#1a1a1a;color:#fff}
+table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
+table.cal th{text-align:center;font-size:11px;font-weight:600;color:#888;padding:5px 0;border-bottom:2px solid #eee}
+.cc{padding:2px;vertical-align:top;cursor:pointer}
+.dc{border:1px solid #e5e5e5;border-radius:7px;padding:5px 4px;min-height:110px;background:#fff;transition:border .1s}
+.dc:hover{border-color:#bbb}
+.dc.sel{border:2px solid #333;box-shadow:0 0 0 1px #333}
+.dc.tod{background:#fffbea;border:2px solid #e8a838}
+.dc.nc{border:2px solid #4a90d9}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.dn{font-size:11px;font-weight:700}
+.dd{font-size:9px;color:#bbb}
+.bt{display:inline-block;font-size:8px;font-weight:700;padding:1px 5px;border-radius:4px;color:#fff;margin-bottom:2px}
+.ds{font-size:9px;font-weight:600;margin-bottom:2px;line-height:1.3}
+.dr{font-size:8px;color:#777;margin-bottom:1px}
+.dk{font-size:8px;color:#aaa;margin-bottom:3px}
+.dbadges{display:flex;flex-wrap:wrap;gap:2px}
+.mb{font-size:7px;font-weight:700;padding:1px 4px;border-radius:3px;color:#fff}
+.panel{display:none;margin-top:14px;background:#fff;border-radius:12px;border:1px solid #e5e5e5;padding:16px}
+.panel.on{display:block}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.ptitle{font-size:15px;font-weight:700}
+.pbadges{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.pbadge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:8px;color:#fff}
+.xbtn{background:none;border:none;font-size:16px;cursor:pointer;color:#bbb}
+.dtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.dcard{background:#f8f8f6;border-radius:8px;padding:9px 11px;margin-bottom:7px}
+.dlbl{font-size:10px;font-weight:600;color:#888;margin-bottom:2px}
+.dval{font-size:12px;color:#1a1a1a;line-height:1.5}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arow{padding:8px 12px;border-radius:8px;margin-bottom:6px;border-left:3px solid #ddd;background:#f9f9f9}
+.albl{font-size:10px;font-weight:700;color:#777;margin-bottom:2px}
+.aval{font-size:12px;color:#1a1a1a}
+.crow{border-radius:8px;padding:9px 12px;margin-bottom:6px}
+.clbl{font-size:10px;font-weight:700;color:#777;margin-bottom:2px}
+.cval{font-size:12px;color:#1a1a1a;line-height:1.7}
+.warn{font-size:11px;color:#c62828;font-weight:600}
+.pcard{border-radius:8px;padding:10px 12px;margin-top:8px}
+.plbl{font-size:10px;color:rgba(255,255,255,.8);margin-bottom:2px}
+.pval{font-size:12px;font-weight:600;color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.li{font-size:10px;font-weight:600;padding:3px 10px;border-radius:10px;color:#fff}
+.block{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid #eee}
+.bttl{font-size:12px;font-weight:700;margin-bottom:10px;color:#444}
+.ci{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f5f5f5;align-items:flex-start}
+.ci:last-child{border-bottom:none}
+.cin{font-size:12px;font-weight:700;min-width:170px}
+.cii{flex:1;font-size:12px;color:#444;line-height:1.6}
+.cnote{font-size:10px;color:#888;font-style:italic;margin-top:2px}
+.cwarn{font-size:10px;color:#c62828;font-weight:600;margin-top:2px}
+.pill{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;margin:1px}
+.pg2{background:#e8f5e9;color:#1b5e20}.pb2{background:#e3f2fd;color:#0d47a1}
+.po2{background:#fff3e0;color:#bf360c}.pr2{background:#fce4ec;color:#880e4f}
+.pp2{background:#f3e5f5;color:#4a148c}.pgr2{background:#f0f0f0;color:#555}
+.phcard{background:#fff;border-radius:10px;padding:13px;border:1px solid #eee;margin-bottom:10px}
+.phtitle{font-size:12px;font-weight:700;color:#fff;padding:3px 10px;border-radius:7px;display:inline-block;margin-bottom:8px}
+.phbody{font-size:12px;line-height:2;color:#444}
+.phstop{font-size:11px;color:#c62828;font-weight:600;margin-top:4px}
+.phnote{font-size:10px;color:#888;font-style:italic;margin-top:3px}
+.phgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rtable{width:100%;border-collapse:collapse;font-size:12px}
+.rtable th{text-align:left;padding:8px 10px;font-size:11px;font-weight:700;color:#666;border-bottom:2px solid #eee;background:#fafafa}
+.rtable td{padding:8px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top;line-height:1.5}
+.rtable tr:hover td{background:#fafafa}
+ul.rl{font-size:12px;line-height:2.3;padding-left:18px;color:#444}
+</style>
+
+<h1>Planning mensuel & Guide – Nour</h1>
+<p class="sub">J26 = Jeudi 9 avril · Prochain J1 = Samedi 11 avril · Blueprint Keto Flexible</p>
+
+<div class="nav">
+  <div class="nbtn on" onclick="showPg('p1',this)">📅 Planning mensuel</div>
+  <div class="nbtn" onclick="showPg('p2',this)">💊 Guide compléments</div>
+</div>
+
+<div id="p1" class="pg on">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <span style="background:#FFD700;color:#333;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px">Aujourd'hui J26 · Jeu 9 avril</span>
+    <span style="font-size:11px;color:#999">🔵 Reformer Lun+Ven · 🟢 Yoga Mar+Jeu · 🟣 Drainage J7 & J21</span>
+  </div>
+  <div class="togrow">
+    <div class="tog on" id="tog0" onclick="setPerf(false)">Sans perfusion</div>
+    <div class="tog" id="tog1" onclick="setPerf(true)">Avec perfusion BoClinic</div>
+  </div>
+  <table class="cal"><thead><tr id="calHead"></tr></thead><tbody id="calBody"></tbody></table>
+  <div class="panel" id="panel">
+    <div class="ph">
+      <div><div class="ptitle" id="ptitle"></div><div class="pbadges" id="pbadges"></div></div>
+      <button class="xbtn" onclick="closePanel()">✕</button>
+    </div>
+    <div class="dtabs">
+      <div class="tbtn on" onclick="showDTab('dt1',this)">Sport & Repas</div>
+      <div class="tbtn" onclick="showDTab('dt2',this)">Alimentation</div>
+      <div class="tbtn" onclick="showDTab('dt3',this)">Compléments</div>
+    </div>
+    <div id="dt1" class="tsec on"></div>
+    <div id="dt2" class="tsec"></div>
+    <div id="dt3" class="tsec"></div>
+  </div>
+  <div class="leg">
+    <span class="li" style="background:#4A90D9">Règles</span>
+    <span class="li" style="background:#5BAD6F">Folliculaire</span>
+    <span class="li" style="background:#E8A838">Ovulation</span>
+    <span class="li" style="background:#E07B4A">Lutéale</span>
+    <span class="li" style="background:#C0544A">Pré-menstruel</span>
+    <span class="li" style="background:#9B59B6">Drainage</span>
+  </div>
+  <p style="font-size:10px;color:#bbb;margin-top:8px">Clique sur un jour pour voir le détail</p>
+</div>
+
+<div id="p2" class="pg">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="guideTabs">
+    <div class="tbtn on" onclick="showGTab('g1',this)">Horaires journaliers</div>
+    <div class="tbtn" onclick="showGTab('g2',this)">Détail compléments</div>
+    <div class="tbtn" onclick="showGTab('g3',this)">Par phase du cycle</div>
+    <div class="tbtn" onclick="showGTab('g4',this)">Règles importantes</div>
+  </div>
+
+  <div id="g1" class="tsec on">
+    <div class="block">
+      <div class="bttl">🌅 À JEUN – Au réveil (30 min avant repas)</div>
+      <div class="ci"><div class="cin">Eau tiède + citron</div><div class="cii">Activation digestive, alcalinisation, réveil hépatique<br><span class="pill pg2">Tous les jours</span></div></div>
+      <div class="ci"><div class="cin">Eisen Komplex 40 (Fer)</div><div class="cii">À jeun strict, loin café/thé/calcium pour absorption maximale<br><span class="pill pr2">Règles J1-J5 uniquement</span> <span class="pill pgr2">Min 2h avant café</span><div class="cwarn">Loin zinc et berbérine</div></div></div>
+      <div class="ci"><div class="cin">Saccharomyces boulardii</div><div class="cii">À jeun = meilleure colonisation. Acidité gastrique basse le matin = survie optimale de la levure<br><span class="pill pg2">Tous les jours à jeun · 1 gélule</span></div></div>
+    </div>
+    <div class="block">
+      <div class="bttl">☀️ MATIN – Avec petit-déjeuner (repas contenant des graisses)</div>
+      <div class="ci"><div class="cin">Vitamine D3 + K2 (gouttes)</div><div class="cii">Liposoluble → absorption maximale avec graisses (avocat, oeufs, huile)<br><span class="pill pg2">Tous les jours</span> <span class="pill pgr2">1000 UI D3 + 200µg K2 MK7</span></div></div>
+      <div class="ci"><div class="cin">Biotine (Nutrimea)</div><div class="cii">Cheveux, ongles, métabolisme énergétique<br><span class="pill pg2">Tous les jours · matin</span><div class="cwarn">Arrêt 48h avant prise de sang (fausse TSH/hormones)</div></div></div>
+      <div class="ci"><div class="cin">Super EPA (Thorne)</div><div class="cii">Oméga-3 anti-inflammatoire · cerveau · HPV. Liposoluble → toujours avec graisses<br><span class="pill pg2">Tous les jours · matin</span></div></div>
+      <div class="ci"><div class="cin">CoQ10 Oméga (Therascience)</div><div class="cii">Énergie mitochondriale · antioxydant · qualité ovocytaire. Liposoluble obligatoire<br><span class="pill pg2">Tous les jours · matin</span><div class="cwarn">JAMAIS le soir (stimulant → insomnie)</div></div></div>
+      <div class="ci"><div class="cin">EGCg (NOW)</div><div class="cii">Antioxydant puissant · anti-HPV · anti-candida · métabolisme<br><span class="pill pg2">1 gélule/j · matin</span> <span class="pill pgr2">Avec repas pour éviter nausées</span></div></div>
+      <div class="ci"><div class="cin">Collagène (Suvimine)</div><div class="cii">Articulations genoux · peau · barrière intestinale. Vit C du citron à jeun = cofacteur synthèse<br><span class="pill pg2">Tous les jours · matin</span></div></div>
+      <div class="ci"><div class="cin">Acetyl-L-Carnitine (Thorne)</div><div class="cii">Énergie mitochondriale · concentration. Stimulant → jamais le soir<br><span class="pill pb2">Phase folliculaire + ovulation uniquement</span><div class="cwarn">Jamais après 14h</div></div></div>
+    </div>
+    <div class="block">
+      <div class="bttl">🌿 AVANT CHAQUE REPAS – 15-30 min avant (3x/jour)</div>
+      <div class="ci"><div class="cin">Enzym'Up (Therascience)</div><div class="cii">Enzymes digestives → AVANT chaque repas, pas seulement le matin<br><span class="pill po2">3x/jour : avant petit-déj · déjeuner · dîner</span></div></div>
+      <div class="ci"><div class="cin">Berbérine 500mg</div><div class="cii">Régulation glycémique · AMH · microbiote · anti-candida. Doit être prise avant repas glucidiques<br><span class="pill pb2">Folliculaire + Ovulation + Lutéale</span> <span class="pill po2">3x/jour · 500mg · 15 min avant</span><div class="cwarn">Stop Règles + Pré-menstruel · Loin du fer</div></div></div>
+    </div>
+    <div class="block">
+      <div class="bttl">🌞 MIDI – Avec le déjeuner</div>
+      <div class="ci"><div class="cin">Zinc Bisglycinate (Novoma)</div><div class="cii">Immunité · anti-HPV · fertilité · peau<br><span class="pill pg2">1x/jour · midi</span> <span class="pill pgr2">Loin du fer (2h min)</span></div></div>
+      <div class="ci"><div class="cin">NAC (Thorne)</div><div class="cii">Précurseur glutathion · foie · stress oxydatif · HPV. Cycle 5j ON / 2j OFF<br><span class="pill po2">5 jours/sem · midi · 1 gélule</span> <span class="pill pgr2">Pause sam+dim recommandée</span><div class="cnote">2 gélules/j si stress oxydatif élevé (matin + midi)</div></div></div>
+    </div>
+    <div class="block">
+      <div class="bttl">🌙 SOIR – Au coucher (1-2h après dîner)</div>
+      <div class="ci"><div class="cin">Magnésium Bisglycinate</div><div class="cii">Relaxation · sommeil · cortisol · anti-SPM. Soir = moment optimal<br><span class="pill pg2">Tous les jours · soir</span> <span class="pill pgr2">300-400mg élémentaire</span></div></div>
+      <div class="ci"><div class="cin">Ashwagandha KSM-66</div><div class="cii">Adaptogène · réduit cortisol · améliore sommeil. Effet sédatif → SOIR uniquement<br><span class="pill pb2">Lutéale + Pré-menstruel</span> <span class="pill pgr2">750mg · 1 gélule</span><div class="cwarn">JAMAIS le matin · Pause Règles + Folliculaire</div></div></div>
+      <div class="ci"><div class="cin">Hormone Harmony</div><div class="cii">Équilibre hormonal féminin · progestérone · oestrogènes. Synergie cycle hormonal nocturne<br><span class="pill pb2">Ovulation + Lutéale</span></div></div>
+    </div>
+  </div>
+
+  <div id="g2" class="tsec">
+    <table class="rtable">
+      <thead><tr><th>Complément</th><th>Objectif</th><th>Moment</th><th>Fréquence</th><th>Précautions</th></tr></thead>
+      <tbody>
+        <tr><td><b>D3 + K2</b></td><td>Carence 11ng/mL · immunité · HPV · os</td><td><span class="pill pg2">Matin repas gras</span></td><td>Tous les jours</td><td>K2 obligatoire avec D3</td></tr>
+        <tr><td><b>Eisen Komplex</b></td><td>Anémie (Hb 10.4) · lactoferrine + vit B</td><td><span class="pill pr2">À jeun strict</span></td><td>J1-J5 règles</td><td>Loin café, thé, zinc (2h)</td></tr>
+        <tr><td><b>S. boulardii</b></td><td>Candidose active · microbiote · barrière</td><td><span class="pill pg2">À jeun matin</span></td><td>Tous les jours · 3 mois min</td><td>Pas pendant antibiotiques</td></tr>
+        <tr><td><b>Magnésium Bisglycinate</b></td><td>Cortisol · sommeil · crampes · anti-SPM</td><td><span class="pill pp2">Soir coucher</span></td><td>Tous les jours</td><td>300-400mg · bisglycinate = pas diarrhée</td></tr>
+        <tr><td><b>CoQ10 Oméga</b></td><td>Énergie mito · qualité ovocytaire · coeur</td><td><span class="pill pg2">Matin repas gras</span></td><td>Tous les jours</td><td>JAMAIS le soir</td></tr>
+        <tr><td><b>Super EPA</b></td><td>Anti-inflammatoire · HPV · microbiote</td><td><span class="pill pg2">Matin repas gras</span></td><td>Tous les jours</td><td>Conserver au frigo</td></tr>
+        <tr><td><b>Enzym'Up</b></td><td>Digestion · absorption nutriments</td><td><span class="pill po2">Avant chaque repas x3</span></td><td>3x/jour tous les jours</td><td>Pas seulement le matin !</td></tr>
+        <tr><td><b>Berbérine 500mg</b></td><td>Glycémie · AMH · microbiote · anti-candida</td><td><span class="pill po2">Avant repas x3 · 15min avant</span></td><td>Follic + Ovul + Lutéale</td><td>Stop Règles + Pré-mens · loin fer</td></tr>
+        <tr><td><b>Zinc Bisglycinate</b></td><td>Immunité · anti-HPV · fertilité</td><td><span class="pill pg2">Midi avec repas</span></td><td>1x/jour tous les jours</td><td>Loin du fer (2h) · max 40mg/j</td></tr>
+        <tr><td><b>NAC</b></td><td>Glutathion · foie · stress oxydatif · HPV</td><td><span class="pill pg2">Midi avec repas</span></td><td>5j ON / 2j OFF</td><td>Pause week-end · 1-2 gélules</td></tr>
+        <tr><td><b>EGCg</b></td><td>Antioxydant · anti-HPV · anti-candida</td><td><span class="pill pg2">Matin avec repas</span></td><td>1x/jour</td><td>Avec repas · caféine légère</td></tr>
+        <tr><td><b>Biotine</b></td><td>Cheveux · ongles · métabolisme</td><td><span class="pill pg2">Matin avec repas</span></td><td>Tous les jours</td><td>Arrêt 48h avant prise de sang</td></tr>
+        <tr><td><b>Collagène</b></td><td>Genoux · peau · intestin · tendons</td><td><span class="pill pg2">Matin avec vit C</span></td><td>Tous les jours</td><td>Vit C citron = cofacteur synthèse</td></tr>
+        <tr><td><b>Ashwagandha KSM-66</b></td><td>Cortisol · surrénales · sommeil</td><td><span class="pill pp2">Soir coucher</span></td><td>Lutéale + Pré-mens · 5-6j/sem</td><td>JAMAIS le matin · Pause follic + règles</td></tr>
+        <tr><td><b>Acetyl-L-Carnitine</b></td><td>Énergie mito · concentration · ovocytes</td><td><span class="pill pg2">Matin avec repas</span></td><td>Follic + Ovulation uniquement</td><td>Jamais après 14h</td></tr>
+        <tr><td><b>Hormone Harmony</b></td><td>Équilibre hormonal · progestérone</td><td><span class="pill pp2">Soir</span></td><td>Ovulation + Lutéale</td><td>Selon posologie produit</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="g3" class="tsec">
+    <div class="phgrid">
+      <div class="phcard"><div class="phtitle" style="background:#4A90D9">Règles J1-J5</div><div class="phbody"><b>À jeun :</b> Eisen Komplex · S. boulardii<br><b>Matin :</b> D3K2 · Super EPA · CoQ10 · Enzym'Up · Collagène · EGCg<br><b>Avant repas :</b> Enzym'Up x3 seulement<br><b>Midi :</b> Zinc · NAC (5j/7)<br><b>Soir :</b> Magnésium ++ · Enzym'Up<div class="phstop">Stop : Berbérine · Ashwagandha · Acetyl-L-Carnitine · Biotine</div></div></div>
+      <div class="phcard"><div class="phtitle" style="background:#5BAD6F">Folliculaire J6-J12</div><div class="phbody"><b>À jeun :</b> S. boulardii<br><b>Matin :</b> D3K2 · Biotine · Super EPA · CoQ10 · Enzym'Up · Collagène · EGCg · Acetyl-L-Carnitine<br><b>Avant repas :</b> Berbérine 3x + Enzym'Up x3<br><b>Midi :</b> Zinc · NAC (5j/7)<br><b>Soir :</b> Magnésium · Enzym'Up<div class="phstop">Stop : Ashwagandha · Hormone Harmony · Eisen Komplex</div></div></div>
+      <div class="phcard"><div class="phtitle" style="background:#E8A838">Ovulation J13-J14</div><div class="phbody"><b>À jeun :</b> S. boulardii<br><b>Matin :</b> D3K2 · Super EPA · CoQ10 · Enzym'Up · Collagène · EGCg · Acetyl-L-Carnitine<br><b>Avant repas :</b> Berbérine 3x + Enzym'Up x3<br><b>Midi :</b> Zinc · NAC<br><b>Soir :</b> Magnésium · Hormone Harmony · Enzym'Up<div class="phnote">Berbérine maintenue : glycémie + AMH</div></div></div>
+      <div class="phcard"><div class="phtitle" style="background:#E07B4A">Lutéale J15-J21</div><div class="phbody"><b>À jeun :</b> S. boulardii<br><b>Matin :</b> D3K2 · Biotine · Super EPA · CoQ10 · Enzym'Up · Collagène · EGCg<br><b>Avant repas :</b> Berbérine 3x + Enzym'Up x3<br><b>Midi :</b> Zinc · NAC (5j/7)<br><b>Soir :</b> Magnésium ++ · Ashwagandha · Hormone Harmony · Enzym'Up<div class="phnote">Mg++ anti-SPM · Ashwagandha cortisol soir</div></div></div>
+    </div>
+    <div class="phcard" style="margin-top:10px"><div class="phtitle" style="background:#C0544A">Pré-menstruel J22-J28</div><div class="phbody" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><b>À jeun :</b> S. boulardii<br><b>Matin :</b> D3K2 · Super EPA · CoQ10 · Enzym'Up · Collagène · NAC · EGCg<br><b>Avant repas :</b> Enzym'Up x3</div><div><b>Midi :</b> Zinc · Enzym'Up<br><b>Soir :</b> Magnésium ++ · Ashwagandha KSM-66 · Hormone Harmony · Enzym'Up<div class="phstop">Stop : Berbérine · Acetyl-L-Carnitine · Biotine · Eisen Komplex</div></div></div></div>
+  </div>
+
+  <div id="g4" class="tsec">
+    <div class="block">
+      <div class="bttl">Espacements obligatoires</div>
+      <table class="rtable">
+        <thead><tr><th>Complément A</th><th>Complément B</th><th>Délai</th><th>Raison</th></tr></thead>
+        <tbody>
+          <tr><td><b>Eisen Komplex (Fer)</b></td><td>Zinc / Calcium</td><td>2h minimum</td><td>Compétition absorption</td></tr>
+          <tr><td><b>Eisen Komplex (Fer)</b></td><td>Café / Thé</td><td>2h minimum</td><td>Tanins inhibent absorption</td></tr>
+          <tr><td><b>Eisen Komplex (Fer)</b></td><td>Berbérine</td><td>Pas le même repas</td><td>Berbérine réduit absorption fer</td></tr>
+          <tr><td><b>CoQ10</b></td><td>Soir / coucher</td><td>Jamais le soir</td><td>Stimulant mitochondrial</td></tr>
+          <tr><td><b>Ashwagandha</b></td><td>Matin / sport</td><td>Jamais le matin</td><td>Effet sédatif</td></tr>
+          <tr><td><b>Acetyl-L-Carnitine</b></td><td>Après 14h</td><td>Jamais après 14h</td><td>Stimulant</td></tr>
+          <tr><td><b>Biotine</b></td><td>Prise de sang</td><td>Arrêt 48h avant</td><td>Fausse TSH, hormones, ferritine</td></tr>
+          <tr><td><b>S. boulardii</b></td><td>Antibiotiques</td><td>2h d'écart</td><td>Antibiotiques detruisent la levure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="block" style="margin-top:12px">
+      <div class="bttl">Les 8 règles d'or</div>
+      <ul class="rl">
+        <li><b>S. boulardii à jeun le matin</b> — pas le soir</li>
+        <li><b>D3K2 + CoQ10 + Super EPA + EGCg</b> — toujours avec repas gras</li>
+        <li><b>Enzym'Up 3x/jour</b> avant chaque repas, pas seulement le matin</li>
+        <li><b>Berbérine 3x/jour</b> avant les 3 repas — une prise unique est insuffisante</li>
+        <li><b>NAC : 5 jours ON / 2 jours OFF</b> — pause week-end</li>
+        <li><b>Fer et Zinc espacés de 2h minimum</b></li>
+        <li><b>Ashwagandha uniquement le soir</b> — jamais le matin</li>
+        <li><b>Arrêter Biotine 48h avant toute prise de sang</b></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+var PH={regle:'#4A90D9',folliculaire:'#5BAD6F',ovulation:'#E8A838',luteale:'#E07B4A',premenstruel:'#C0544A'};
+var PHL={regle:'Règles',folliculaire:'Folliculaire',ovulation:'Ovulation',luteale:'Lutéale',premenstruel:'Pré-menstruel'};
+var PF={myers:{l:'Myers',c:'#7B68EE'},vitC:{l:'Vit C',c:'#20B2AA'},vitD:{l:'Vit D',c:'#FF8C00'}};
+var PFS={'B2':'vitD','B9':'vitC','B16':'myers','B23':'vitC'};
+var showPerf=false,selKey=null;
+var WD=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var WR=[['A23','A24','A25','A26','A27','A28','B2'],['B3','B4','B5','B6','B7','B8','B9'],['B10','B11','B12','B13','B14','B15','B16'],['B17','B18','B19','B20','B21','B22','B23']];
+
+var CD={
+  A23:{ph:'premenstruel',l:'J23',d:'7/4'},A24:{ph:'premenstruel',l:'J24',d:'8/4'},
+  A25:{ph:'premenstruel',l:'J25',d:'9/4'},A26:{ph:'premenstruel',l:'J26',d:'9/4',cur:1},
+  A27:{ph:'premenstruel',l:'J27',d:'10/4'},A28:{ph:'regle',l:'J1',d:'11/4',nc:1},
+  B2:{ph:'regle',l:'J2',d:'12/4'},B3:{ph:'regle',l:'J3',d:'13/4'},
+  B4:{ph:'regle',l:'J4',d:'14/4'},B5:{ph:'regle',l:'J5',d:'15/4'},
+  B6:{ph:'folliculaire',l:'J6',d:'16/4'},B7:{ph:'folliculaire',l:'J7',d:'17/4',dr:1},
+  B8:{ph:'folliculaire',l:'J8',d:'18/4'},B9:{ph:'folliculaire',l:'J9',d:'19/4'},
+  B10:{ph:'folliculaire',l:'J10',d:'20/4'},B11:{ph:'folliculaire',l:'J11',d:'21/4'},
+  B12:{ph:'folliculaire',l:'J12',d:'22/4'},B13:{ph:'ovulation',l:'J13',d:'23/4'},
+  B14:{ph:'ovulation',l:'J14',d:'24/4'},B15:{ph:'luteale',l:'J15',d:'25/4'},
+  B16:{ph:'luteale',l:'J16',d:'26/4'},B17:{ph:'luteale',l:'J17',d:'27/4'},
+  B18:{ph:'luteale',l:'J18',d:'28/4'},B19:{ph:'luteale',l:'J19',d:'29/4'},
+  B20:{ph:'luteale',l:'J20',d:'30/4'},B21:{ph:'luteale',l:'J21',d:'1/5',dr:1},
+  B22:{ph:'premenstruel',l:'J22',d:'2/5'},B23:{ph:'premenstruel',l:'J23',d:'3/5'}
+};
+
+var DD={
+  A23:{sp:'Pilates Reformer',re:'Saumon + Avocat',co:'D3K2 · Mg · EPA',
+    je:'Eau tiede + citron',ma:'Curcuma latte · Oeufs · Avocat · Gingembre',
+    cl:'Amandes 20g · Chocolat 85% · Tisane melisse',
+    mi:'Saumon 150g · Brocoli · Riz complet 50g',so:'Poulet · Courgettes · Patate douce · Herbes',
+    na:'Pre-menstruel · Anti-inflammatoire · Reduire cafe',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene · Biotine',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha KSM-66 · Hormone Harmony',
+    nc:'Ashwagandha SOIR uniquement · Berbérine stoppée · Focus cortisol'},
+  A24:{sp:'Yoga doux',re:'Oeufs + Avocat',co:'D3K2 · Mg · Collagene',
+    je:'Eau tiede + citron · S.boulardii a jeun',ma:'Oeufs mollets · Avocat · Roquette · Graines lin',
+    cl:'Noix + The vert EGCg',mi:'Dinde · Patate douce · Epinards',
+    so:'Poisson blanc · Fenouil · Carottes · Bouillon',
+    na:'Anti-retention · fenouil, persil, sel reduit',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha · S.boulardii a jeun',
+    nc:'Ashwagandha SOIR uniquement'},
+  A25:{sp:'Marche 20min plein air',re:'Bouillon + Oeufs',co:'D3K2 · Mg · NAC',
+    je:'Eau tiede + citron · S.boulardii a jeun',ma:'Bouillon os · 2 oeufs mollets · Avocat',
+    cl:'Amandes 15g · Tisane framboisier',mi:'Poulet · Courgettes · Huile olive',
+    so:'Saumon · Legumes verts · Patate douce',
+    na:'Repos digestif · Repas legers',
+    cm:'D3K2 · Enzym\'Up · NAC · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium · Ashwagandha · Hormone Harmony',
+    nc:'NAC 5j/7 · Pas de berbérine'},
+  A26:{sp:'Yoga doux + Pranayama',re:'Saumon + Legumes',co:'D3K2 · Mg · Ashwa',
+    je:'Eau tiede + citron · S.boulardii a jeun',ma:'Curcuma latte · Saumon fume · Avocat · Graines courge',
+    cl:'2 carres chocolat 85% · Noisettes',mi:'Dinde · Epinards · Quinoa 50g',
+    so:'Poulet · Fenouil · Courgettes · Bouillon',
+    na:'J26 actuel · Pre-menstruel · Reduire cafe',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · Biotine · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha KSM-66 · Hormone Harmony',
+    nc:'Mg++ anti-SPM · Ashwagandha cortisol soir'},
+  A27:{sp:'Elliptique 30min zone 2',re:'Dinde + Patate douce',co:'D3K2 · EPA · Mg',
+    je:'Eau tiede + citron · S.boulardii a jeun',ma:'Oeufs brouilles · Avocat · Saumon fume',
+    cl:'Amandes · Chocolat 85%',mi:'Dinde 150g · Patate douce · Epinards',
+    so:'Veau · Courgettes · Herbes fraiches',
+    na:'Sport modere zone 2 · Avant 18h',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium · Ashwagandha',
+    nc:'Eviter cafe apres 14h'},
+  A28:{sp:'Repos ou marche douce',re:'Bouillon + Oeufs',co:'Eisen · D3K2 · Mg',
+    je:'Eisen Komplex a jeun strict · S.boulardii · Eau tiede + citron',
+    ma:'Bouillon os · 2 oeufs mollets · Gingembre · Avocat',
+    cl:'Amandes 20g · The gingembre',mi:'Saumon · Epinards · Huile olive · Citron',
+    so:'Poulet · Courgettes · Curcuma · Bouillon',
+    na:'J1 regles · Anti-crampes · Chaleur · Repos',
+    cm:'Eisen Komplex · D3K2 · Enzym\'Up · NAC · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium bisglycinate · CoQ10 · Enzym\'Up',
+    nc:'Eisen a jeun · Min 2h avant cafe · Stop Berbérine + Ashwagandha'},
+  B2:{sp:'Yoga restauratif',re:'Bouillon + Saumon',co:'Eisen · D3K2 · Mg',
+    je:'Eisen Komplex a jeun strict · S.boulardii',
+    ma:'Bouillon os · Oeufs mollets · Avocat · Gingembre',
+    cl:'Tisane framboisier · Amandes',mi:'Saumon · Epinards · Patate douce',
+    so:'Poulet fermier · Brocoli · Curcuma',
+    na:'Regles J2 · Repos · Chaleur · Hydratation',
+    cm:'Eisen Komplex · D3K2 · Enzym\'Up · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium · CoQ10 · Enzym\'Up',
+    nc:'Stop Berbérine · Ashwagandha · Acetyl-L-Carnitine'},
+  B3:{sp:'Pilates Reformer doux',re:'Omelette + Avocat',co:'Eisen · D3K2 · EPA',
+    je:'Eisen Komplex a jeun · S.boulardii',
+    ma:'Omelette 3 oeufs · Avocat · Roquette',
+    cl:'Noix 20g · The vert EGCg',mi:'Sardines · Salade · Citron · Huile olive',
+    so:'Poulet · Courgettes · Herbes',
+    na:'Regles J3 · Reformer doux · Proteines ++',
+    cm:'Eisen Komplex · D3K2 · Enzym\'Up · Super EPA · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium · CoQ10 · Enzym\'Up',
+    nc:'Fer 3j consecutifs minimum'},
+  B4:{sp:'Yoga doux',re:'Saumon + Epinards',co:'Eisen · D3K2 · Mg',
+    je:'Eisen Komplex a jeun · S.boulardii',
+    ma:'Oeufs brouilles · Saumon fume · Avocat',
+    cl:'Amandes · Chocolat 85%',mi:'Poisson · Epinards · Riz complet 50g',
+    so:'Veau · Legumes verts · Bouillon',
+    na:'Regles J4 · Fer alimentaire',
+    cm:'Eisen Komplex · D3K2 · NAC · Enzym\'Up · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium · CoQ10 · Enzym\'Up',
+    nc:'Fer a jeun loin the/cafe'},
+  B5:{sp:'Marche plein air 20min',re:'Poulet + Legumes',co:'D3K2 · EPA · Mg',
+    je:'Eisen Komplex a jeun · S.boulardii',
+    ma:'Oeufs mollets · Avocat · Graines lin',
+    cl:'Noix du Bresil 4 pieces (selenium) · Matcha',mi:'Dinde · Patate douce · Brocoli',
+    so:'Saumon · Courgettes · Herbes fraiches',
+    na:'Regles J5 · Fin approche · Noix Bresil = selenium naturel',
+    cm:'Eisen Komplex · D3K2 · Enzym\'Up · Super EPA · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium · CoQ10 · Enzym\'Up',
+    nc:'Derniere prise Eisen · Plein air = vit D naturelle'},
+  B6:{sp:'Elliptique 40min zone 2',re:'Saumon + Quinoa',co:'D3K2 · EPA · Biotine',
+    je:'S.boulardii a jeun',
+    ma:'Omelette 3 oeufs · Avocat · Roquette · Graines lin',
+    cl:'Noix du Bresil · Matcha',mi:'Sardines · Salade verte · Quinoa 50g',
+    so:'Poulet · Brocoli · Patate douce · Huile coco',
+    na:'Phase folliculaire · Energie montante · Proteines ++',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine 500mg · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'Berbérine reprend · Potentialise AMH · 3x/j avant repas'},
+  B7:{sp:'Pilates Reformer + Drainage',re:'Sardines + Salade',co:'D3K2 · EPA · Zinc',
+    je:'S.boulardii a jeun',
+    ma:'Smoothie : epinards · myrtilles · proteine · chia',
+    cl:'Grenade · 2 noix · The vert',mi:'Maquereau · Salade · Citron · Avocat',
+    so:'Dinde · Asperges · Patate douce · Herbes',
+    na:'Drainage apres Reformer · Hydratation ++ · Vit D naturelle',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · EGCg · Biotine · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'Drainage J7 optimal : oestrogenes montent'},
+  B8:{sp:'Renfo leger (squats, gainage)',re:'Poulet + Legumes verts',co:'D3K2 · EPA · NAC',
+    je:'S.boulardii a jeun',
+    ma:'Omelette · Avocat · Graines courge · Roquette',
+    cl:'Amandes · Noix · Matcha',mi:'Saumon · Quinoa · Legumes verts',
+    so:'Poulet · Courgettes · Brocoli · Huile olive',
+    na:'Phase anabolique · Proteines ++ · Glucides ok',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'Acetyl-L-Carnitine : energie mitochondriale'},
+  B9:{sp:'Yoga flow Vinyasa',re:'Dinde + Avocat',co:'D3K2 · EPA · Mg',
+    je:'S.boulardii a jeun',
+    ma:'Oeufs brouilles · Avocat · Saumon fume',
+    cl:'Baies rouges · Noix · The vert EGCg',mi:'Poulet · Legumes verts · Quinoa',
+    so:'Dinde · Epinards · Patate douce · Curcuma',
+    na:'Glucides moderes · Legumes ++',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'EGCg : antioxydant + anti-HPV'},
+  B10:{sp:'Pilates Reformer intense',re:'Saumon + Patate douce',co:'D3K2 · EPA · Berbérine',
+    je:'S.boulardii a jeun',
+    ma:'Smoothie : myrtilles · epinards · proteine · chia',
+    cl:'Grenade · Noix du Bresil',mi:'Saumon 180g · Quinoa · Brocoli · Citron',
+    so:'Veau · Patate douce · Epinards · Herbes',
+    na:'Pleine energie · Proteines ++ · Glucides complets ok',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'Pic folliculaire : tous les complements actifs'},
+  B11:{sp:'Yoga Vinyasa flow',re:'Poulet + Legumes',co:'D3K2 · EPA · CoQ10',
+    je:'S.boulardii a jeun',
+    ma:'Omelette 3 oeufs · Avocat · Roquette · Graines lin',
+    cl:'Baies · Amandes · Matcha',mi:'Maquereau · Salade · Quinoa · Citron',
+    so:'Poulet · Courgettes · Patate douce · Curcuma',
+    na:'Phase folliculaire avancee · Energie max',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'CoQ10 : qualite ovocytaire ++'},
+  B12:{sp:'Elliptique 50min zone 2-3',re:'Sardines + Quinoa',co:'D3K2 · EPA · Zinc',
+    je:'S.boulardii a jeun',
+    ma:'Oeufs · Avocat · Saumon fume · Graines courge',
+    cl:'Noix · Chocolat 85% · EGCg',mi:'Sardines · Salade · Quinoa · Huile olive',
+    so:'Dinde · Asperges · Legumes verts · Herbes',
+    na:'Pre-ovulation · Antioxydants max',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium · Enzym\'Up',
+    nc:'Berbérine avant repas midi ++'},
+  B13:{sp:'Renfo complet + cardio',re:'Saumon + Asperges',co:'D3K2 · Zinc · CoQ10',
+    je:'S.boulardii a jeun',
+    ma:'Smoothie : epinards · myrtilles · proteine · chia',
+    cl:'Grenade · Noix du Bresil · Matcha',mi:'Saumon · Legumes cruciferes · Quinoa',
+    so:'Veau · Asperges · Patate douce · Herbes fraiches',
+    na:'Ovulation J13 · Antioxydants max · Brocoli ++ · Cruciferes',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium · Hormone Harmony · Enzym\'Up',
+    nc:'Hormone Harmony soutient ovulation · Berbérine maintenue'},
+  B14:{sp:'Pilates Reformer intense',re:'Poulet + Quinoa',co:'D3K2 · EPA · Hormone Harmony',
+    je:'S.boulardii a jeun',
+    ma:'Omelette · Avocat · Roquette · Graines lin',
+    cl:'Baies rouges · Noix · The vert',mi:'Poulet · Brocoli · Quinoa · Citron',
+    so:'Saumon · Courgettes · Patate douce',
+    na:'Pic ovulatoire · Energie max · Proteines ++',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene · Acetyl-L-Carnitine',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium · Hormone Harmony · Enzym\'Up',
+    nc:'Acetyl-L-Carnitine energie post-sport'},
+  B15:{sp:'Yoga flow (transition luteale)',re:'Dinde + Patate douce',co:'D3K2 · EPA · Mg',
+    je:'S.boulardii a jeun',
+    ma:'Oeufs brouilles · Avocat · Saumon fume · Graines courge',
+    cl:'Tisane framboisier · Chocolat 85%',mi:'Dinde · Patate douce · Epinards',
+    so:'Poisson blanc · Fenouil · Carottes · Bouillon',
+    na:'Entree luteale · Anti-retention · Fenouil',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha · Enzym\'Up',
+    nc:'Ashwagandha reprend en phase luteale'},
+  B16:{sp:'Elliptique 40min zone 2',re:'Saumon + Epinards',co:'D3K2 · EPA · Ashwa',
+    je:'S.boulardii a jeun',
+    ma:'Saumon fume · Avocat · Oeufs · Graines lin',
+    cl:'Noix · Chocolat 85% · Tisane',mi:'Saumon · Quinoa · Legumes verts',
+    so:'Poulet · Fenouil · Courgettes · Herbes',
+    na:'Phase luteale · Glucides complexes ok',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha',
+    nc:'Mg++ : prevention SPM'},
+  B17:{sp:'Pilates Reformer modere',re:'Dinde + Courgettes',co:'D3K2 · EPA · Mg',
+    je:'S.boulardii a jeun',
+    ma:'Oeufs brouilles · Avocat · Graines courge · Roquette',
+    cl:'Amandes · Chocolat 85% · Tisane framboisier',mi:'Poulet · Courgettes · Patate douce',
+    so:'Veau · Epinards · Herbes · Bouillon',
+    na:'Reduire sel · Anti-retention',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · Collagene',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha · Hormone Harmony',
+    nc:'Berbérine + Mg : equilibre hormonal'},
+  B18:{sp:'Yoga Yin + meditation',re:'Poisson + Fenouil',co:'D3K2 · Mg · Ashwa',
+    je:'S.boulardii a jeun',
+    ma:'Smoothie chaud : lait coco · epinards · proteine',
+    cl:'Tisane melisse · Noix',mi:'Dinde · Epinards · Patate douce · Sesame',
+    so:'Poisson blanc · Fenouil · Carottes · Bouillon',
+    na:'Yoga Yin · Repas chauds · Anti-inflammatoire',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · Collagene',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha · Hormone Harmony',
+    nc:'Hormone Harmony phase luteale'},
+  B19:{sp:'Marche 30min plein air',re:'Saumon + Avocat',co:'D3K2 · EPA · Mg',
+    je:'S.boulardii a jeun',
+    ma:'Oeufs · Avocat · Saumon fume · Graines lin',
+    cl:'Amandes · Chocolat 85%',mi:'Saumon · Brocoli · Quinoa · Citron',
+    so:'Poulet · Courgettes · Patate douce · Curcuma',
+    na:'Plein air obligatoire · Vitamine D naturelle',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium · Ashwagandha',
+    nc:'NAC : soutien foie phase luteale'},
+  B20:{sp:'Elliptique 30min zone 1-2',re:'Poulet + Legumes',co:'D3K2 · Mg · CoQ10',
+    je:'S.boulardii a jeun',
+    ma:'Omelette · Avocat · Roquette · Saumon fume',
+    cl:'Noix · Tisane',mi:'Poulet · Patate douce · Legumes verts',
+    so:'Dinde · Fenouil · Courgettes · Herbes',
+    na:'Intensite reduite · Legumes ++',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene',
+    cmi:'Zinc · Berbérine · Enzym\'Up',cs:'Magnesium ++ · CoQ10 · Ashwagandha',
+    nc:'CoQ10 : energie mitochondriale'},
+  B21:{sp:'Pilates Reformer + Drainage',re:'Saumon + Patate douce',co:'D3K2 · Mg · Ashwa',
+    je:'S.boulardii a jeun',
+    ma:'Oeufs · Avocat · Graines courge · Roquette',
+    cl:'Tisane framboisier · Chocolat 85%',mi:'Saumon · Epinards · Patate douce · Sesame',
+    so:'Poulet · Courgettes · Herbes · Bouillon',
+    na:'Drainage apres Reformer · Hydratation ++ · Sel reduit',
+    cm:'D3K2 · Biotine · Enzym\'Up · Super EPA · CoQ10 · EGCg · Collagene',
+    cmi:'Zinc · Berbérine · NAC · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha · Hormone Harmony',
+    nc:'Drainage J21 : retention luteale'},
+  B22:{sp:'Yoga doux Yin',re:'Poulet + Brocoli',co:'D3K2 · Mg · Ashwa',
+    je:'S.boulardii a jeun',
+    ma:'Bouillon · Oeufs · Avocat · Gingembre',
+    cl:'Amandes · Tisane melisse',mi:'Poulet · Brocoli · Riz complet 50g',
+    so:'Dinde · Legumes · Patate douce · Herbes',
+    na:'Pre-menstruel · Anti-inflammatoire · Reduire cafe',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha KSM-66 · Hormone Harmony',
+    nc:'Stop Berbérine · Acetyl-L-Carnitine · Biotine'},
+  B23:{sp:'Marche + etirements',re:'Saumon + Legumes',co:'D3K2 · Mg · NAC',
+    je:'S.boulardii a jeun',
+    ma:'Curcuma latte · Oeufs · Avocat · Gingembre',
+    cl:'Amandes · Chocolat 85% · Tisane melisse',mi:'Saumon · Brocoli · Riz 50g · Olive',
+    so:'Poulet · Courgettes · Patate douce · Herbes',
+    na:'Fin cycle · Preparer J1 · Repos digestif',
+    cm:'D3K2 · Enzym\'Up · Super EPA · CoQ10 · NAC · EGCg · Collagene',
+    cmi:'Zinc · Enzym\'Up',cs:'Magnesium ++ · Ashwagandha · Hormone Harmony',
+    nc:'Stop Berbérine + Biotine + Acetyl-L-Carnitine'}
+};
+
+function buildCal(){
+  var h=document.getElementById('calHead');
+  var b=document.getElementById('calBody');
+  h.innerHTML=WD.map(function(d){return '<th>'+d+'</th>';}).join('');
+  b.innerHTML='';
+  WR.forEach(function(row){
+    var tr=document.createElement('tr');
+    row.forEach(function(k){
+      var td=document.createElement('td');td.className='cc';
+      var day=CD[k];if(!day){tr.appendChild(td);return;}
+      var dd=DD[k];
+      var c=PH[day.ph];
+      var perf=showPerf?PFS[k]:null;
+      var cls='dc'+(day.cur?' tod':'')+(day.nc&&!day.cur?' nc':'')+(selKey===k?' sel':'');
+      td.innerHTML='<div class="'+cls+'" onclick="selDay(\''+k+'\')">'
+        +'<div class="dh"><span class="dn" style="color:'+c+'">'+day.l+'</span><span class="dd">'+day.d+'</span></div>'
+        +(day.cur?'<span class="bt" style="background:'+c+'">auj.</span>':'')
+        +(day.nc&&!day.cur?'<span class="bt" style="background:#4A90D9">J1</span>':'')
+        +(dd?'<div class="ds" style="color:'+c+'">'+dd.sp+'</div>':'')
+        +(dd?'<div class="dr">&#127374; '+dd.re+'</div>':'')
+        +(dd?'<div class="dk">&#128138; '+dd.co+'</div>':'')
+        +'<div class="dbadges">'
+        +(day.dr?'<span class="mb" style="background:#9B59B6">Drainage</span>':'')
+        +(perf?'<span class="mb" style="background:'+PF[perf].c+'">'+PF[perf].l+'</span>':'')
+        +'</div></div>';
+      tr.appendChild(td);
+    });
+    b.appendChild(tr);
+  });
+}
+
+function selDay(k){
+  selKey=(selKey===k)?null:k;
+  buildCal();
+  if(!selKey){document.getElementById('panel').classList.remove('on');return;}
+  var day=CD[k];var dd=DD[k];var c=PH[day.ph];
+  document.getElementById('ptitle').textContent=day.l+' · '+day.d;
+  var badges='<span class="pbadge" style="background:'+c+'">'+PHL[day.ph]+'</span>';
+  if(day.dr)badges+=' <span class="pbadge" style="background:#9B59B6">Drainage</span>';
+  if(day.nc)badges+=' <span class="pbadge" style="background:#4A90D9">Debut cycle</span>';
+  document.getElementById('pbadges').innerHTML=badges;
+  var perf=showPerf?PFS[k]:null;
+  document.getElementById('dt1').innerHTML='<div class="dgrid">'
+    +card('Sport',dd.sp)+card('Repas résumé',dd.re)
+    +card('A jeun',dd.je)+card('Petit-dejeuner',dd.ma)
+    +card('Collation',dd.cl)+card('Dejeuner',dd.mi)
+    +'<div class="dcard" style="grid-column:span 2">'+dlbl('Diner')+dval(dd.so)+'</div>'
+    +'</div>';
+  document.getElementById('dt2').innerHTML=
+    arow('#4A90D9','A jeun - reveil',dd.je)
+    +arow('#5BAD6F','Petit-dejeuner',dd.ma)
+    +arow('#E8A838','Collation',dd.cl)
+    +arow('#5BAD6F','Dejeuner',dd.mi)
+    +arow('#E07B4A','Diner',dd.so)
+    +arow('#9B59B6','Conseil phase',dd.na);
+  var cp=(perf?'<div class="pcard" style="background:'+PF[perf].c+'"><div class="plbl">Perfusion ce jour</div><div class="pval">'+(perf==='myers'?'Myers Cocktail — Mg · Vit B · Vit C · Zinc':perf==='vitC'?'Vitamine C haute dose — immunite · anti-HPV':'Vitamine D IV — correction carence severe')+'</div></div>':'');
+  document.getElementById('dt3').innerHTML=
+    crow('#f0faf2','A jeun (S.boulardii + Eisen si regles)',dd.je)
+    +crow('#f0f7ff','Matin (repas gras) + Enzym\'Up avant',dd.cm)
+    +crow('#fffbf0','Midi (dejeuner) + Enzym\'Up avant + Berbérine',dd.cmi)
+    +crow('#fff5f0','Soir (coucher) + Enzym\'Up avant diner',dd.cs)
+    +crow('#fdf5ff','Note importante',dd.nc,true)
+    +cp;
+  var panel=document.getElementById('panel');
+  panel.classList.add('on');
+  showDTab('dt1',document.querySelector('.dtabs .tbtn'));
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function card(l,v){return '<div class="dcard">'+dlbl(l)+dval(v)+'</div>';}
+function dlbl(l){return '<div class="dlbl">'+l+'</div>';}
+function dval(v){return '<div class="dval">'+v+'</div>';}
+function arow(c,l,v){return '<div class="arow" style="border-color:'+c+'"><div class="albl">'+l+'</div><div class="aval">'+v+'</div></div>';}
+function crow(bg,l,v,warn){return '<div class="crow" style="background:'+bg+'"><div class="clbl">'+l+'</div><div class="'+(warn?'warn':'cval')+'">'+v+'</div></div>';}
+
+function closePanel(){selKey=null;document.getElementById('panel').classList.remove('on');buildCal();}
+function setPerf(v){
+  showPerf=v;
+  document.getElementById('tog0').className='tog'+(v?'':' on');
+  document.getElementById('tog1').className='tog'+(v?' on':'');
+  buildCal();
+}
+function showDTab(id,btn){
+  document.querySelectorAll('.dtabs .tbtn').forEach(function(b){b.classList.remove('on');});
+  document.querySelectorAll('#panel .tsec').forEach(function(s){s.classList.remove('on');});
+  document.getElementById(id).classList.add('on');
+  if(btn)btn.classList.add('on');
+}
+function showPg(id,btn){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.nbtn').forEach(function(b){b.classList.remove('on');});
+  document.getElementById(id).classList.add('on');btn.classList.add('on');
+}
+function showGTab(id,btn){
+  document.querySelectorAll('#g1,#g2,#g3,#g4').forEach(function(s){s.classList.remove('on');});
+  document.querySelectorAll('#guideTabs .tbtn').forEach(function(b){b.classList.remove('on');});
+  document.getElementById(id).classList.add('on');btn.classList.add('on');
+}
+buildCal();
+</script>
